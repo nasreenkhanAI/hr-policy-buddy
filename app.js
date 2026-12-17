@@ -57,8 +57,7 @@ $("chatForm").addEventListener("submit", async (event) => {
   try {
     const result = await api("/api/chat", { method: "POST", body: JSON.stringify({ question }) });
     waiting.remove();
-    addMessage(result.answer || "I couldn't find that in the approved policies. Please ask your amazing HR team. 😊", "bot", result.sources || []);
-  } catch (error) {
+    addMessage(error.message || "Something went wrong. Please ask HR.", "bot");
     waiting.remove();
     addMessage(error.message.includes("isn't connected") ? error.message : "Sorry, I couldn't reach the policy service just now. Please try again in a moment, or ask your amazing HR team. 💛", "bot");
     console.error(error);
