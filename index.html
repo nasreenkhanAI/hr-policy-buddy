@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A friendly assistant that answers employee questions from approved HR policies.">
+  <title>HR Policy Buddy</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="HR Policy Buddy home"><span class="brand-mark">♥</span><span>HR Policy Buddy</span></a>
+    <div class="top-actions">
+      <span class="status"><i></i> Ready to help</span>
+      <button class="button button-quiet" id="adminOpen">HR Admin</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">YOUR FRIENDLY WORKPLACE GUIDE</div>
+      <h1>Work questions?<br><span>Let's make them easier.</span></h1>
+      <p>Ask me about your company's HR policies. I'll keep it simple and point you to the right policy.</p>
+    </section>
+
+    <section class="chat-card">
+      <div class="chat-heading">
+        <div class="bot-avatar">✦</div>
+        <div><strong>Policy Buddy</strong><small>Answers based on approved HR policies</small></div>
+        <span class="secure-label">Policy-based</span>
+      </div>
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="message bot">
+          <div class="bubble">Hi! 😊 I'm your HR Policy Buddy. Ask me anything about leave, attendance, benefits, travel, or other workplace policies. I'll answer using the approved policy documents available to me.</div>
+        </div>
+      </div>
+      <div class="suggestions" id="suggestions">
+        <button class="suggestion">How many leaves can I carry forward?</button>
+        <button class="suggestion">What is the work-from-home policy?</button>
+        <button class="suggestion">What is the notice period?</button>
+      </div>
+      <form id="chatForm" class="composer">
+        <textarea id="question" rows="1" placeholder="Ask your HR policy question..." maxlength="1200" required></textarea>
+        <button class="send-button" type="submit" aria-label="Send question">➜</button>
+      </form>
+      <div class="fine-print">I can only answer what's covered in approved policies. For anything else, please ask your amazing HR team. 💛</div>
+    </section>
+    <footer>Made to make workplace answers a little clearer. <span>•</span> HR Policy Buddy</footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="adminModal">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <button class="modal-close" id="adminClose" aria-label="Close">×</button>
+      <div class="eyebrow">PRIVATE ADMIN AREA</div>
+      <h2 id="adminTitle">HR Admin</h2>
+      <p class="muted">Sign in to upload and manage approved policy documents.</p>
+      <form id="loginForm" class="stack">
+        <label for="adminPassword">Admin password</label>
+        <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter your admin password" required>
+        <button class="button button-primary" type="submit">Sign in</button>
+        <div id="loginError" class="error" role="alert"></div>
+      </form>
+      <div id="adminPanel" class="hidden">
+        <div class="admin-welcome"><strong>Policy library</strong><span class="pill">Only you can manage this</span></div>
+        <p class="muted small">Upload the latest approved policy. Text is extracted in your browser and stored securely for policy Q&A.</p>
+        <form id="uploadForm" class="stack upload-box">
+          <label for="policyFile">Choose a PDF or DOCX policy</label>
+          <input id="policyFile" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+          <label for="policyName">Policy name</label>
+          <input id="policyName" type="text" maxlength="100" placeholder="e.g. Leave Policy" required>
+          <label for="policyVersion">Version / effective date (optional)</label>
+          <input id="policyVersion" type="text" maxlength="80" placeholder="e.g. Version 2 • Effective 1 Jan 2026">
+          <button class="button button-primary" type="submit">Upload approved policy</button>
+          <div id="uploadStatus" class="notice" aria-live="polite"></div>
+        </form>
+        <div class="library-title"><strong>Uploaded policies</strong><button id="refreshPolicies" class="text-button">Refresh</button></div>
+        <div id="policyList" class="policy-list"><p class="muted small">Sign in to load policies.</p></div>
+        <button id="logout" class="button button-quiet logout">Sign out</button>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

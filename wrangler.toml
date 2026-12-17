@@ -1,0 +1,12 @@
+name = "hr-policy-buddy-api"
+main = "worker.js"
+compatibility_date = "2026-12-17"
+
+[[kv_namespaces]]
+binding = "POLICIES"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[vars]
+# Set this to your GitHub Pages origin after publishing, e.g. https://yourusername.github.io
+ALLOWED_ORIGIN = "https://YOURUSERNAME.github.io"
+GEMINI_MODEL = "gemini-2.5-flash"
