@@ -45,22 +45,44 @@ $("chatForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const question = $("question").value.trim();
   if (!question) return;
+
   $("question").value = "";
   addMessage(question, "user");
+
   const send = document.querySelector(".send-button");
   send.disabled = true;
+
   const waiting = document.createElement("div");
   waiting.className = "message bot";
   waiting.innerHTML = '<div class="bubble">One sec, let me check the approved policies…</div>';
+
   messages.appendChild(waiting);
   messages.scrollTop = messages.scrollHeight;
+
   try {
-    const result = await api("/api/chat", { method: "POST", body: JSON.stringify({ question }) });
+    const result = await api("/api/chat", {
+      method: "POST",
+      body: JSON.stringify({ question })
+    });
+
     waiting.remove();
-    addMessage(error.message || "Something went wrong. Please ask HR.", "bot");
+
+    addMessage(
+      result.answer || "I couldn't find an answer in the approved policies. Please ask HR.",
+      "bot",
+      result.sources || []
+    );
+
+  } catch (error) {
     waiting.remove();
-    addMessage(error.message.includes("isn't connected") ? error.message : "Sorry, I couldn't reach the policy service just now. Please try again in a moment, or ask your amazing HR team. 💛", "bot");
+
+    addMessage(
+      error.message || "Sorry, I couldn't reach the policy service just now. Please try again.",
+      "bot"
+    );
+
     console.error(error);
+
   } finally {
     send.disabled = false;
     $("question").focus();
