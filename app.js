@@ -1,5 +1,5 @@
 // Set this to your deployed Cloudflare Worker URL, e.g. https://hr-policy-buddy.<your-subdomain>.workers.dev
-const API_BASE = "YOUR_CLOUDFLARE_WORKER_URL";
+const API_BASE = "https://hr-policy-buddy-api.nasreen90-khan.workers.dev";
 
 const $ = (id) => document.getElementById(id);
 const messages = $("messages");
